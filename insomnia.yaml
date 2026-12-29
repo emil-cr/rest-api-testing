@@ -1,0 +1,29 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: API tests
+meta:
+  id: wrk_63d52912f8554a45af97bd433702c9be
+collection:
+  - name: Get example post
+    meta:
+      id: req_6c378f64cc5148019636286e61e8ab17
+    method: GET
+    url: "{{ _.base_url }}/posts/1"
+    headers:
+      - name: Accept
+        value: application/json
+    scripts:
+      afterResponse: |-
+        insomnia.test("returns HTTP 200", () => {
+          insomnia.expect(insomnia.response.code).to.equal(200);
+        });
+
+        insomnia.test("returns the expected post", () => {
+          const post = insomnia.response.json();
+          insomnia.expect(post.id).to.equal(1);
+          insomnia.expect(post.title).to.be.a("string").and.not.empty;
+        });
+environments:
+  name: Base Environment
+  data:
+    base_url: https://jsonplaceholder.typicode.com
